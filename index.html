@@ -7,193 +7,198 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <style>
-        :root { --gold: #d4af37; --dark-bg: #121212; }
-        
-        html, body { 
-            overflow-x: hidden; width: 100%; margin: 0; padding: 0;
-            font-family: 'Poppins', sans-serif; scroll-behavior: smooth;
+        :root { --primary: #0ea5e9; --secondary: #0f172a; --light: #f8fafc; }
+        body { font-family: 'Poppins', sans-serif; background-color: #fff; overflow-x: hidden; }
+
+        /* --- 1. Preloader CSS (Dentist jaisa) --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: #fff; display: flex; justify-content: center; align-items: center;
+            z-index: 10000; transition: all 0.6s ease;
         }
+        .fade-out { opacity: 0 !important; visibility: hidden !important; pointer-events: none; }
+        .tooth-icon { font-size: 60px; color: var(--primary); animation: pulse 1.5s infinite; } /* Icon can be changed to scissors if you find one */
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 
         /* Navbar */
-        .navbar { background-color: var(--dark-bg); border-bottom: 2px solid var(--gold); padding: 15px 0; }
-        .navbar-brand { font-size: 1.5rem; letter-spacing: 2px; }
-        .gold-text { color: var(--gold) !important; }
+        .navbar { background: white; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+        .navbar-brand { font-weight: 700; color: var(--primary) !important; }
 
-        /* Hero Section */
-        .hero { 
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.pexels.com/photos/1319461/pexels-photo-1319461.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
-            background-size: cover; background-position: center;
-            height: 80vh; display: flex; align-items: center; color: white; text-align: center;
+/* Hero Section Fix */
+.hero { 
+    background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+                url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=1200'); /* Naya Reliable Link */
+    background-size: cover; 
+    background-position: center;
+    background-attachment: fixed; /* Is se scrolling premium lagegi */
+    padding: 120px 0; 
+    border-radius: 0 0 50px 50px;
+}
+        /* Service Cards (With Images & Hover) */
+        .service-card {
+            border: none; border-radius: 25px; padding: 25px;
+            background: white; transition: 0.4s;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05); height: 100%;
+            cursor: pointer;
         }
+        .service-card:hover { transform: translateY(-12px); border-bottom: 5px solid var(--primary); }
+        .service-img { width: 100%; height: 200px; object-fit: cover; border-radius: 20px; margin-bottom: 20px; background: #eee; }
 
-        .section-padding { padding: 80px 0; }
-        
-        /* Service Cards */
-        .service-card { border-radius: 15px; overflow: hidden; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: 0.4s; height: 100%; }
-        .service-card img { height: 250px; width: 100%; object-fit: cover; }
+        /* Review Cards */
+        .review-card {
+            background: var(--light); border-radius: 20px; padding: 30px;
+            border-left: 5px solid var(--primary); height: 100%;
+        }
+        .user-img { width: 50px; height: 50px; border-radius: 50%; margin-right: 15px; object-fit: cover; }
 
-        /* Style Gallery */
-        .gallery-item { border-radius: 12px; overflow: hidden; height: 280px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
-        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
-        .gallery-item:hover img { transform: scale(1.1); }
+        /* Modal Styles */
+        .modal-content { border-radius: 30px; border: none; }
+        .modal-service-img { width: 100%; border-radius: 20px; margin-bottom: 20px; }
 
-        /* Booking Button */
-        .btn-booking { background-color: #25D366; color: white; border-radius: 50px; padding: 15px 30px; font-weight: bold; border: none; }
-        .btn-booking:hover { background-color: #128C7E; color: white; }
+        /* Booking Form */
+        .booking-container { background: white; border-radius: 30px; padding: 40px; box-shadow: 0 25px 60px rgba(0,0,0,0.1); }
+        .btn-confirm { background: #25D366; color: white; font-weight: 700; width: 100%; padding: 15px; border-radius: 12px; border: none; }
 
-        /* Footer */
-        footer { background-color: var(--dark-bg); color: #bbb; padding-top: 60px; }
-        footer h5 { color: white; border-left: 3px solid var(--gold); padding-left: 15px; }
-        .footer-bottom { background: #0a0a0a; padding: 20px 0; margin-top: 50px; }
+        footer { background: var(--secondary); color: white; padding: 50px 0 30px; }
     </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg sticky-top navbar-dark">
+<div id="preloader">
+    <div class="loader-content text-center">
+        <div class="tooth-icon"><i class="fas fa-cut"></i></div> <p class="mt-3 fw-bold text-uppercase" style="letter-spacing: 3px;">Hamza Developers</p>
+    </div>
+</div>
+
+<nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="#">ELITE <span class="gold-text">CUTS</span></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto text-center">
-                <li class="nav-item"><a href="#hero" class="nav-link">Home</a></li>
-                <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
-                <li class="nav-item"><a href="#gallery" class="nav-link">Styles</a></li>
-                <li class="nav-item"><a href="#booking" class="nav-link">Book Now</a></li>
-            </ul>
-        </div>
+        <a class="navbar-brand" href="#"><i class="fas fa-cut me-2"></i>ELITE<span class="text-dark">ROYAL</span></a>
+        <a href="#book" class="btn btn-primary rounded-pill px-4">Book SLOT</a>
     </div>
 </nav>
 
-<section id="hero" class="hero">
+<section class="hero">
+    <div class="container" data-aos="fade-up">
+        <div class="row">
+            <div class="col-lg-7">
+                <h1 class="display-3 fw-bold mb-4">Grooming That Defines <span class="text-primary">Royalty</span></h1>
+                <p class="lead text-muted mb-5">Pakistan's premier luxury saloon. Click on our services below to learn more.</p>
+                <a href="#book" class="btn btn-primary btn-lg rounded-pill px-5 shadow">Get Appointment</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="container py-5 mt-5">
+    <div class="text-center mb-5" data-aos="fade-down">
+        <h2 class="fw-bold display-5">Our <span class="text-primary">Expertise</span></h2>
+        <p>Click any card to see full details and pricing.</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+            <div class="service-card" data-bs-toggle="modal" data-bs-target="#haircutModal">
+                <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=500" class="service-img" alt="Haircut">
+                <h4>Royal Haircut</h4>
+                <p class="text-muted">Precision cutting and styling tailored to your face shape. Click for details.</p>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+            <div class="service-card" data-bs-toggle="modal" data-bs-target="#beardModal">
+                <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=500" class="service-img" alt="Beard">
+                <h4>Beard Grooming</h4>
+                <p class="text-muted">Expert trimming, shaping, and hot towel shave for a sharp beard. Click for details.</p>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+            <div class="service-card" data-bs-toggle="modal" data-bs-target="#spaModal">
+                <img src="https://images.pexels.com/photos/3985341/pexels-photo-3985341.jpeg?auto=compress&cs=tinysrgb&w=800" class="service-img" alt="Spa">
+                <h4>Facial & Spa</h4>
+                <p class="text-muted">Rejuvenating skin treatments and relaxing massages for total refresh. Click for details.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-light py-5">
     <div class="container">
-        <h1 class="display-3 fw-bold mb-3">Premium <span class="gold-text">Saloon</span> Experience</h1>
-        <p class="fs-4 mb-5">Professional grooming for the modern man.</p>
-        <a href="#booking" class="btn btn-warning btn-lg px-5 py-3 fw-bold shadow">BOOK NOW</a>
-    </div>
-</section>
-
-<section id="services" class="section-padding container">
-    <div class="text-center mb-5">
-        <h2 class="display-5 fw-bold">Our <span class="gold-text">Services</span></h2>
-    </div>
-    <div class="row g-4 text-center">
-        <div class="col-md-4">
-            <div class="card service-card">
-                <img src="https://images.pexels.com/photos/3993306/pexels-photo-3993306.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Haircut">
-                <div class="card-body">
-                    <h4>Classic Haircut</h4>
-                    <h5 class="gold-text">Rs. 800</h5>
-                </div>
-            </div>
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="fw-bold">Client <span class="text-primary">Reviews</span></h2>
         </div>
-        <div class="col-md-4">
-            <div class="card service-card">
-                <img src="https://images.pexels.com/photos/3993323/pexels-photo-3993323.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Beard">
-                <div class="card-body">
-                    <h4>Beard Styling</h4>
-                    <h5 class="gold-text">Rs. 500</h5>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card service-card">
-                <img src="https://images.pexels.com/photos/3992870/pexels-photo-3992870.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Facial">
-                <div class="card-body">
-                    <h4>Royal Facial</h4>
-                    <h5 class="gold-text">Rs. 1500</h5>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="gallery" class="section-padding bg-dark text-white text-center">
-    <div class="container">
-        <h2 class="display-5 fw-bold mb-5">Style <span class="gold-text">Gallery</span></h2>
-        <div class="row g-3">
-            <div class="col-6 col-md-3">
-                <div class="gallery-item"><img src="https://images.pexels.com/photos/1813272/pexels-photo-1813272.jpeg?auto=compress&cs=tinysrgb&w=600" alt="1"></div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="gallery-item"><img src="https://images.pexels.com/photos/2521978/pexels-photo-2521978.jpeg?auto=compress&cs=tinysrgb&w=600" alt="2"></div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="gallery-item"><img src="https://images.pexels.com/photos/2040189/pexels-photo-2040189.jpeg?auto=compress&cs=tinysrgb&w=600" alt="3"></div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="gallery-item"><img src="pics/a4134b227bfa6726290c0f4f0c0065ee.jpg" alt="4"></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="booking" class="section-padding container">
-    <div class="row g-5">
-        <div class="col-lg-6">
-            <div class="card border-0 p-4 shadow-lg" style="border-radius: 20px;">
-                <h2 class="fw-bold mb-4">Book <span class="gold-text">Slot</span></h2>
-                <input type="text" id="custName" class="form-control mb-3" placeholder="Your Name">
-                <select id="service" class="form-select mb-3">
-                    <option>Classic Haircut</option>
-                    <option>Beard Styling</option>
-                    <option>Royal Facial</option>
-                </select>
-                <input type="datetime-local" id="bookingTime" class="form-control mb-3">
-                <button onclick="sendOrder()" class="btn btn-booking w-100">CONFIRM VIA WHATSAPP</button>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <h2 class="fw-bold mb-4">Find <span class="gold-text">Us</span></h2>
-            <div class="ratio ratio-16x9 rounded overflow-hidden">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3402.551346743452!2d74.30236121510444!3d31.48154508138243!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDI4JzUzLjYiTiA3NMKwMTgnMTYuNCJF!5e0!3m2!1sen!2s!4v1625567890123!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
-            </div>
-        </div>
-    </div>
-</section>
-
-<footer>
-    <div class="container text-center text-md-start">
         <div class="row g-4">
-            <div class="col-md-6">
-                <h4 class="text-white fw-bold mb-4">ELITE <span class="gold-text">CUTS</span></h4>
-                <p>Establishing new standards in grooming. Master barbers and premium vibe.</p>
-            </div>
-            <div class="col-md-6 text-md-end">
-                <h5>Contact</h5>
-                <p><i class="fas fa-phone gold-text me-2"></i> +92 335 5306691</p>
-                <p><i class="fas fa-clock gold-text me-2"></i> 11:00 AM - 10:00 PM</p>
+            <div class="col-md-4" data-aos="fade-right"><div class="review-card shadow-sm"><p>"Amazing haircut! Professional staff and clean environment."</p><h6 class="fw-bold">- Ali Khan</h6></div></div>
+            <div class="col-md-4" data-aos="fade-up"><div class="review-card shadow-sm"><p>"Beard grooming results are perfect. Best saloon in Karachi."</p><h6 class="fw-bold">- Sara Ahmed</h6></div></div>
+            <div class="col-md-4" data-aos="fade-left"><div class="review-card shadow-sm"><p>"Relaxing facial treatment. Highly recommended!"</p><h6 class="fw-bold">- Bilal Sheikh</h6></div></div>
+        </div>
+    </div>
+</section>
+
+<section id="book" class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8" data-aos="flip-up">
+            <div class="booking-container">
+                <h2 class="text-center fw-bold mb-4">Book Your Visit</h2>
+                <div class="row g-3">
+                    <div class="col-md-6"><input type="text" id="pName" class="form-control p-3 rounded-pill" placeholder="Your Name"></div>
+                    <div class="col-md-6">
+                        <select id="pSrv" class="form-select p-3 rounded-pill">
+                            <option>Royal Haircut</option>
+                            <option>Beard Grooming</option>
+                            <option>Facial & Spa</option>
+                        </select>
+                    </div>
+                    <div class="col-12"><input type="datetime-local" id="pDate" class="form-control p-3 rounded-pill"></div>
+                    <button onclick="sendWA()" class="btn btn-confirm shadow-lg mt-4 text-white">CONFIRM ON WHATSAPP</button>
+                </div>
             </div>
         </div>
     </div>
-    <div class="footer-bottom text-center">
-        <p class="mb-0">© 2026 Developed by **Hamza Developers**</p>
-    </div>
-</footer>
+</section>
 
-<script>
-    function sendOrder() {
-        const phone = "923355306691"; 
-        const name = document.getElementById('custName').value;
-        const style = document.getElementById('service').value;
-        const inputTime = document.getElementById('bookingTime').value;
+<div class="modal fade" id="haircutModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content p-4 text-center">
+    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=800" class="modal-service-img">
+    <h3 class="text-primary">Royal Haircut</h3>
+    <p>Precision cutting and styling tailored to your face shape by our senior stylists. <br><b>Price: 3,000 PKR</b></p>
+    <button class="btn btn-primary rounded-pill w-100" data-bs-dismiss="modal">Close</button>
+</div></div></div>
 
-        if(!name || !inputTime) {
-            alert("Details fill karein!");
-            return;
-        }
+<div class="modal fade" id="beardModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content p-4 text-center">
+    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=800" class="modal-service-img">
+    <h3 class="text-primary">Beard Grooming</h3>
+    <p>Hot towel shave, precision trim, and shaping with premium beard oils. <br><b>Price: 2,000 PKR</b></p>
+    <button class="btn btn-primary rounded-pill w-100" data-bs-dismiss="modal">Close</button>
+</div></div></div>
 
-        const dateObj = new Date(inputTime);
-        const time12 = dateObj.toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
+<div class="modal fade" id="spaModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content p-4 text-center">
+    <img src="https://images.pexels.com/photos/3985341/pexels-photo-3985341.jpeg?auto=compress&cs=tinysrgb&w=800" class="modal-service-img">
+    <h3 class="text-primary">Facial & Spa</h3>
+    <p>Rejuvenating gold facial and relaxing head/shoulder massage. <br><b>Price: 5,000 PKR</b></p>
+    <button class="btn btn-primary rounded-pill w-100" data-bs-dismiss="modal">Close</button>
+</div></div></div>
 
-        const message = `*NEW BOOKING ALERT*%0a*Customer:* ${name}%0a*Service:* ${style}%0a*Time:* ${time12}`;
-        window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
-    }
-</script>
+<footer><div class="container text-center"><p>© 2026 Developed by <b>Hamza Developers</b></p></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 1000, once: true });
+    
+    // Fixed Preloader Logic
+    const hidePre = () => { document.getElementById('preloader').classList.add('fade-out'); };
+    window.addEventListener('load', hidePre);
+    setTimeout(hidePre, 3000); // Fail-safe
+
+    function sendWA() {
+        const p = "923355306691";
+        const n = document.getElementById('pName').value;
+        const s = document.getElementById('pSrv').value;
+        const d = document.getElementById('pDate').value;
+        if(!n || !d) { alert("Details fill karein!"); return; }
+        const msg = `*NEW SALOON APPOINTMENT*%0a*Name:* ${n}%0a*Service:* ${s}%0a*Time:* ${d}`;
+        window.open(`https://wa.me/${p}?text=${msg}`, '_blank');
+    }
+</script>
 </body>
 </html>
